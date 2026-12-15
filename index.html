@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزان المعرفة</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="description" content="مكتبة مجانية لدروس وملخصات وأنشطة وأوراق عمل وامتحانات وفق المنهج اللبناني.">
+<meta property="og:title" content="ميزان المعرفة: المكتبة التعليمية">
+<meta property="og:description" content="دروس وملخصات وأنشطة وأوراق عمل وامتحانات رسمية وفق المنهج اللبناني، مجانًا.">
+<meta property="og:image" content="https://mizan-almaarifa.github.io/og-image.png">
+<meta property="og:url" content="https://mizan-almaarifa.github.io/">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="منصة تعليمية عربية لتنزيل الدروس والأنشطة وأوراق العمل والاختبارات. يبحث الزائر عن المواد ويصفّيها حسب الصف والمادة ونوع الملف ثم ينزّلها. تصميم بلون كحلي عميق مع رسم ميزان يحمل الكتب. موقع مواد تعليمية ومكتبة ملفات للمعلمين والطلاب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c1526);--ink:light-dark(#13213a,#e9eef7);--soft:light-dark(#5a6680,#a7b2c8);
+ --navy:#13294b;--navy2:#1d3a66;--sun:#ffc94a;--cor:#ff6b4a;
+ --card:light-dark(#f3f6fb,#14213a);--line:light-dark(#dfe5ef,#25365a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* شريط التنقل */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font:800 22px/1.15 Cairo,sans-serif;text-decoration:none;padding-block:8px}
+.logo svg{width:48px;height:48px;flex:none;box-shadow:0 0 0 2px #ffc94a55;border-radius:12px}
+.logo small{display:block;font:500 13px Tajawal,sans-serif;color:#c9d4ea}
+nav ul{display:flex;gap:6px;list-style:none;margin:0 auto 0 0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;border-radius:8px;color:#dbe4f5}
+nav ul a:hover{background:var(--navy2);color:#fff}
+
+/* البطل */
+.hero{background:var(--navy);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1}
+.hero p{color:#c9d4ea;max-width:34em;font-size:18px}
+.search{display:flex;gap:8px;margin-top:22px;background:#fff;border-radius:14px;padding:6px}
+.search input{flex:1;border:0;padding:12px 14px;border-radius:10px;color:#13213a;background:#fff;min-height:48px}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--sun)}
+.btn{background:var(--cor);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.07)}
+.stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.stats b{display:block;font:800 30px Cairo,sans-serif;color:var(--sun)}
+.stats span{color:#c9d4ea;font-size:15px}
+.art svg{width:100%;height:auto;display:block}
+
+/* الفلاتر */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13213a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13213a}}
+select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(26px,3.2vw,36px)}
+.count{color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+
+/* البطاقات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(19,41,75,.35);border-color:var(--line)}
+/* الصفوف */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.gcard{background:var(--card);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.gcard .num{position:absolute;inset-inline-end:18px;top:6px;font:800 96px/1 Cairo,sans-serif;color:var(--navy);opacity:.08}
+:root[data-theme=dark] .gcard .num{color:#fff}
+.gcard h3{font-size:24px;margin-bottom:4px}
+.gcard p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.br{display:flex;flex-wrap:wrap;gap:8px}
+.br button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px}
+.br button:hover{border-color:var(--cor);color:var(--cor)}
+.gcard:nth-child(1){border-top:5px solid #9fc3ff}.gcard:nth-child(2){border-top:5px solid var(--sun)}.gcard:nth-child(3){border-top:5px solid var(--cor)}
+.empty svg{width:140px;display:block;margin:0 auto 12px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;color:#13213a}
+.ext{font:700 13px Cairo,sans-serif;color:var(--soft)}
+.card h3{font-size:19px}
+.meta{color:var(--soft);font-size:15px}
+.dl{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.dl .get{background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+:root[data-theme=dark] .dl .get{background:var(--sun);color:#13213a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dl .get{background:var(--sun);color:#13213a}}
+.acts{display:flex;gap:8px;align-items:center}
+.wa{background:#25d366;color:#fff;border-radius:10px;width:44px;height:44px;display:inline-grid;place-items:center}
+.wa:hover{filter:brightness(1.08)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
+
+/* المواد الدراسية */
+.subjects{background:var(--sun);color:#13213a}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px}
+.sgrid button{background:#fff;color:#13213a;border:0;border-radius:14px;padding:16px 14px;text-align:start;cursor:pointer;min-height:44px;display:flex;gap:12px;align-items:center;transition:transform .2s}
+.sgrid button:hover{transform:translateY(-3px)}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 17px Cairo,sans-serif;color:#13213a}
+.sgrid button:hover{background:var(--navy);color:#fff}
+.sgrid b{display:block;font:800 19px Cairo,sans-serif}
+.sgrid span{font-size:15px;opacity:.75}
+
+/* المقدمة */
+.intro{border-block:1px solid var(--line)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.intro p{margin:0 0 12px;color:var(--soft);max-width:36em}
+.intro .lead{font-size:19px;color:var(--ink)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.goals li{background:var(--card);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--cor)}
+.goals li:nth-child(2){border-color:var(--sun)}.goals li:nth-child(3){border-color:#9fc3ff}.goals li:nth-child(4){border-color:#8fe0c0}
+.goals b{display:block;font:800 18px Cairo,sans-serif;margin-bottom:2px}
+.goals span{color:var(--soft);font-size:16px}
+@media(max-width:780px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+/* عن الموقع */
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.about h2{font-size:clamp(26px,3.2vw,36px);grid-column:1/-1}
+.about h3{font-size:20px;margin-bottom:6px;color:var(--cor)}
+.about p{margin:0;color:var(--soft)}
+
+footer{background:var(--navy);color:#c9d4ea;padding:28px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:780px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:420px;margin-inline:auto;width:100%}nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.sgrid button{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#">
+   <svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><circle cx="32" cy="34" r="22" fill="#1d3a66"/><path d="M23 52h18l-3-5H26z" fill="#ffc94a"/><rect x="30" y="14" width="4" height="34" rx="2" fill="#ffc94a"/><circle cx="32" cy="13" r="4" fill="#ffc94a"/><rect x="9" y="17" width="46" height="4" rx="2" fill="#ffc94a"/><path d="M14 21 8 35M14 21l6 14M50 21l-6 14M50 21l6 14" stroke="#ffc94a" stroke-width="1.8"/><path d="M6 35h16a8 4 0 0 1-16 0z" fill="#ffc94a"/><path d="M42 35h16a8 4 0 0 1-16 0z" fill="#ffc94a"/><rect x="9" y="27" width="10" height="8" rx="1" fill="#ff6b4a"/><rect x="10" y="24" width="8" height="3.5" rx="1" fill="#fff"/><rect x="45" y="25" width="10" height="10" rx="1" fill="#fff" transform="rotate(-8 50 30)"/><path d="M47 28h6M47 31h4" stroke="#13294b" stroke-width="1.2" transform="rotate(-8 50 30)"/></svg>
+   <span>ميزان المعرفة<small>المكتبة التعليمية</small></span>
+  </a>
+  <ul>
+   <li><a href="#grades">الصفوف</a></li>
+   <li><a href="#about">عن الموقع</a></li>
+   <li><a href="#library">المكتبة</a></li>
+   <li><a href="#subjects">المواد</a></li>
+   
+  </ul>
+ </div>
+</nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>كل ما تحتاجه للدراسة، في مكان واحد</h1>
+   <p>مكتبة مجانية للمعلمين والطلاب وفق المنهج اللبناني، مرتّبة حسب الصف والفرع والمادة. ابحث عمّا تحتاجه ونزّله مباشرة.</p>
+   <form class="search" id="sform" role="search">
+    <input id="q" type="search" placeholder="ابحث عن درس أو نشاط…" aria-label="بحث">
+    <button class="btn" type="submit">بحث</button>
+   </form>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 480 400">
+    <defs>
+     <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4d80"/><stop offset="1" stop-color="#13294b"/></linearGradient>
+     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd977"/><stop offset="1" stop-color="#e8a92a"/></linearGradient>
+    </defs>
+    <circle cx="240" cy="190" r="170" fill="url(#g1)"/>
+    <circle cx="240" cy="190" r="120" fill="#1d3a66" opacity=".6"/>
+    <ellipse cx="240" cy="372" rx="150" ry="12" fill="#0a1a33" opacity=".55"/>
+    <!-- القاعدة -->
+    <path d="M170 368h140l-16-26h-108z" fill="url(#gold)"/>
+    <path d="M186 342h108l-6-10h-96z" fill="#c98d1c"/>
+    <!-- العمود -->
+    <rect x="232" y="90" width="16" height="244" rx="4" fill="url(#gold)"/>
+    <rect x="232" y="90" width="5" height="244" fill="#ffe7a8" opacity=".7"/>
+    <circle cx="240" cy="84" r="16" fill="url(#gold)"/>
+    <circle cx="235" cy="79" r="5" fill="#fff3cf"/>
+    <!-- الذراع مائل قليلًا -->
+    <g transform="rotate(-6 240 100)">
+     <rect x="70" y="95" width="340" height="11" rx="5.5" fill="url(#gold)"/>
+     <!-- الكفة اليمنى (يسار الشاشة) : كتب -->
+     <line x1="90" y1="104" x2="58" y2="200" stroke="#ffd977" stroke-width="2.5"/>
+     <line x1="90" y1="104" x2="122" y2="200" stroke="#ffd977" stroke-width="2.5"/>
+     <!-- الكفة اليسرى : ورقة وقلم -->
+     <line x1="390" y1="104" x2="358" y2="200" stroke="#ffd977" stroke-width="2.5"/>
+     <line x1="390" y1="104" x2="422" y2="200" stroke="#ffd977" stroke-width="2.5"/>
+    </g>
+    <!-- كفة الكتب -->
+    <g transform="translate(0 -6)">
+     <rect x="46" y="150" width="86" height="18" rx="3" fill="#ff6b4a"/>
+     <rect x="46" y="150" width="86" height="5" fill="#ff9a80"/>
+     <rect x="54" y="132" width="74" height="18" rx="3" fill="#ffffff"/>
+     <rect x="54" y="132" width="74" height="5" fill="#e6ecf7"/>
+     <rect x="50" y="114" width="80" height="18" rx="3" fill="#ffc94a"/>
+     <rect x="50" y="114" width="80" height="5" fill="#ffe29a"/>
+     <rect x="62" y="118" width="40" height="3" rx="1.5" fill="#13294b" opacity=".5"/>
+     <rect x="64" y="154" width="44" height="3" rx="1.5" fill="#fff" opacity=".7"/>
+     <path d="M36 220a54 16 0 0 0 108 0z" fill="url(#gold)"/>
+     <path d="M36 220h108" stroke="#c98d1c" stroke-width="3"/>
+     <rect x="44" y="168" width="92" height="52" fill="none"/>
+    </g>
+    <g transform="translate(0 -6)">
+     <rect x="52" y="168" width="76" height="52" rx="4" fill="#4c7cc2"/>
+     <rect x="52" y="168" width="76" height="8" fill="#6d98d6"/>
+     <path d="M90 168v52" stroke="#13294b" stroke-width="2" opacity=".4"/>
+    </g>
+    <!-- كفة الورقة -->
+    <g transform="translate(0 -40)">
+     <path d="M336 220a54 16 0 0 0 108 0z" fill="url(#gold)"/>
+     <path d="M336 220h108" stroke="#c98d1c" stroke-width="3"/>
+     <g transform="rotate(-8 390 190)">
+      <rect x="358" y="150" width="62" height="70" rx="4" fill="#fff"/>
+      <rect x="366" y="162" width="40" height="4" rx="2" fill="#13294b" opacity=".6"/>
+      <rect x="366" y="174" width="46" height="3" rx="1.5" fill="#9fb0cc"/>
+      <rect x="366" y="184" width="42" height="3" rx="1.5" fill="#9fb0cc"/>
+      <rect x="366" y="194" width="30" height="3" rx="1.5" fill="#9fb0cc"/>
+      <circle cx="404" cy="206" r="7" fill="none" stroke="#ff6b4a" stroke-width="2.5"/>
+     </g>
+     <g transform="rotate(35 410 180)">
+      <rect x="404" y="140" width="10" height="64" rx="2" fill="#ffc94a"/>
+      <path d="M404 204h10l-5 12z" fill="#f1d6a8"/>
+      <path d="M407.5 212h3l-1.5 4z" fill="#13294b"/>
+      <rect x="404" y="140" width="10" height="8" fill="#ff6b4a"/>
+     </g>
+    </g>
+    <!-- نجوم صغيرة -->
+    <circle cx="120" cy="60" r="3" fill="#ffc94a"/><circle cx="380" cy="48" r="4" fill="#fff" opacity=".8"/>
+    <circle cx="420" cy="290" r="3" fill="#ffc94a"/><circle cx="70" cy="290" r="2.5" fill="#fff" opacity=".7"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" id="grades">
+  <div class="wrap">
+   <h2 style="font-size:clamp(26px,3.2vw,36px)">اختر صفّك</h2>
+   <div class="ggrid" id="ggrid"></div>
+  </div>
+ </section>
+
+ <section class="band intro" id="about">
+  <div class="wrap">
+   <div>
+    <h2>عن ميزان المعرفة</h2>
+    <p class="lead">ميزان المعرفة منصة تعليمية مجانية تجمع في مكان واحد ما يحتاجه المعلّمون والطلاب وفق المنهج اللبناني: دروس وملخصات وأنشطة وأوراق عمل واختبارات وامتحانات رسمية، مرتّبة حسب الصف والفرع والمادة.</p>
+    <p>اخترنا اسم «الميزان» لأننا نؤمن بأن التعلّم الحقيقي يوازن بين الفهم والتطبيق، وبين جهد المعلّم وحاجة الطالب.</p>
+   </div>
+   <ul class="goals">
+    <li><b>معرفة متاحة للجميع</b><span>كل المواد مجانية وتُنزَّل مباشرة، دون تسجيل أو اشتراك.</span></li>
+    <li><b>وقت أكثر للمعلّم</b><span>مواد جاهزة للطباعة أو التعديل، يكيّفها المعلّم بسهولة لصفّه.</span></li>
+    <li><b>تحضير أفضل للطالب</b><span>ملخصات وتمارين ونماذج امتحانات رسمية تساعد على المراجعة والنجاح.</span></li>
+    <li><b>مرتّب وفق المنهج</b><span>كل ملف في مكانه الصحيح حسب الصف والفرع والمادة، فلا يضيع وقت في البحث.</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="band" id="library">
+  <div class="wrap">
+   <div class="head">
+    <div>
+     <h2>مكتبة المواد</h2>
+     <div class="note">مواد تعليمية وفق المنهج اللبناني</div>
+    </div>
+    <span class="count" id="count"></span>
+   </div>
+   <div class="filters">
+    <div class="chips" id="types"></div>
+    <select id="grade" aria-label="الصف"></select>
+    <select id="subject" aria-label="المادة"></select>
+   </div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </section>
+
+ <section class="band subjects" id="subjects">
+  <div class="wrap">
+   <h2 style="font-size:clamp(26px,3.2vw,36px)">تصفّح حسب المادة</h2>
+   <div class="sgrid" id="sgrid"></div>
+  </div>
+ </section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr"></span> ميزان المعرفة</span>
+  <span>مواد تعليمية مجانية للمعلمين والطلاب</span>
+ </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+ const M = window.MATERIALS || [];
+ const TYPES = ["الكل", ...(window.TYPES || [])];
+ const PAL = ["#9fc3ff","#d9c6ff","#ffc94a","#8fe0c0","#a8e6f0","#ffb3a3","#ff9ecb"];
+ const COL = Object.fromEntries((window.TYPES || []).map((t, i) => [t, PAL[i % PAL.length]]));
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const uniq = a => [...new Set(a)];
+ const $ = id => document.getElementById(id);
+ const WA = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
+ const waLink = m => "https://wa.me/?text=" + encodeURIComponent(`${m.title} (${m.subject} - ${m.grade})\nمن موقع ميزان المعرفة:\n${new URL(m.file, location.href).href}`);
+ const EMPTY_ART = '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="92" rx="56" ry="6" fill="currentColor" opacity=".12"/><rect x="22" y="30" width="44" height="58" rx="4" fill="#9fc3ff"/><rect x="22" y="30" width="44" height="8" fill="#6d98d6"/><rect x="74" y="20" width="44" height="68" rx="4" fill="#ffc94a"/><rect x="74" y="20" width="44" height="8" fill="#e8a92a"/><rect x="82" y="40" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="82" y="50" width="20" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="30" y="50" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><circle cx="112" cy="16" r="9" fill="#ff6b4a"/><path d="M112 11v6M112 20v1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+ // عدّاد الزيارات (GoatCounter): يعمل فقط إذا وُضع الاسم في data.js
+ const GC = (window.GOATCOUNTER || "").trim();
+ if (GC) {
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`;
+  document.body.appendChild(sc);
+ }
+ // تسجيل كل تنزيل كحدث لمعرفة الملفات الأكثر طلبًا
+ document.addEventListener("click", e => {
+  const a = e.target.closest(".dl .get");
+  if (a && window.goatcounter?.count) window.goatcounter.count({ path: "تنزيل: " + a.getAttribute("href"), title: a.dataset.t || "", event: true });
+ });
+
+ const grades = uniq([...(window.GRADES || []), ...M.map(m => m.grade)]);
+ const subjects = uniq([...(window.SUBJECTS || []), ...M.map(m => m.subject)]);
+ const st = { type: "الكل", grade: "", subject: "", q: "" };
+
+ $("grade").innerHTML = '<option value="">كل الصفوف</option>' + grades.map(g => `<option>${esc(g)}</option>`).join("");
+ $("subject").innerHTML = '<option value="">كل المواد</option>' + subjects.map(s => `<option>${esc(s)}</option>`).join("");
+ const ICON = {"رياضيات":"∑","فيزياء":"ف","كيمياء":"ك","علوم الحياة":"ح","لغة عربية":"ع","لغة فرنسية":"Fr","لغة إنكليزية":"En","فلسفة وحضارات":"فل","اقتصاد":"اق","اجتماع":"اج","تاريخ":"تا","جغرافيا":"جغ","تربية وطنية":"تر","معلوماتية":"</>"};
+ const SC = ["#9fc3ff","#ffc94a","#8fe0c0","#ffb3a3","#d9c6ff","#a8e6f0","#ff9ecb"];
+ $("sgrid").innerHTML = subjects.map((s, i) =>
+  `<button data-s="${esc(s)}"><span class="ic" style="background:${SC[i % SC.length]}">${esc(ICON[s] || s.trim()[0])}</span><span><b>${esc(s)}</b><span>${(n => n ? n + " ملف" : "قريبًا")(M.filter(m => m.subject === s).length)}</span></span></button>`).join("");
+
+ // بطاقات الصفوف: تُجمع الفروع تحت الصف
+ const groups = {};
+ grades.forEach(g => { const [y, b] = g.split(" - "); (groups[y] = groups[y] || []).push([g, b]); });
+ const NUMS = { "الأول الثانوي": "1", "الثاني الثانوي": "2", "الثالث الثانوي": "3" };
+ $("ggrid").innerHTML = Object.entries(groups).map(([y, bs]) => {
+  const n = M.filter(m => m.grade.startsWith(y)).length;
+  return `<div class="gcard"><span class="num" aria-hidden="true">${NUMS[y] || ""}</span>
+   <h3>${esc(y)}</h3><p>${n ? n + " ملف" : "قريبًا"}</p>
+   <div class="br">${bs.map(([g, b]) => `<button data-g="${esc(g)}">${esc(b || "كل المواد")}</button>`).join("")}</div></div>`;
+ }).join("");
+ $("stats").innerHTML = [...(M.length ? [[M.length, "ملف"]] : []), [subjects.length, "مادة"], [Object.keys(groups).length, "صفوف"]]
+  .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+ $("ggrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  st.grade = b.dataset.g; $("grade").value = st.grade; draw(); $("library").scrollIntoView();
+ });
+ $("yr").textContent = new Date().getFullYear();
+
+ const drawTypes = () => $("types").innerHTML = TYPES.map(t =>
+  `<button class="chip" data-t="${t}" aria-pressed="${st.type === t}">${t}</button>`).join("");
+
+ const fmtDate = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("ar-LB", { day: "numeric", month: "long", year: "numeric" }); };
+
+ const draw = () => {
+  const q = st.q.trim().toLowerCase();
+  const list = M.filter(m =>
+   (st.type === "الكل" || m.type === st.type) &&
+   (!st.grade || m.grade === st.grade) &&
+   (!st.subject || m.subject === st.subject) &&
+   (!q || [m.title, m.subject, m.grade, m.type].join(" ").toLowerCase().includes(q))
+  ).sort((a, b) => b.date.localeCompare(a.date));
+  $("count").textContent = M.length ? `${list.length} من ${M.length} ملف` : "";
+  $("grid").innerHTML = list.length ? list.map(m => {
+   const ext = m.file.split(".").pop().toUpperCase();
+   return `<article class="card">
+    <div class="top"><span class="tag" style="background:${COL[m.type] || "#ddd"}">${esc(m.type)}</span><span class="ext">${esc(ext)}</span></div>
+    <h3>${esc(m.title)}</h3>
+    <div class="meta">${esc(m.subject)} · ${esc(m.grade)}<br>${esc(fmtDate(m.date))}</div>
+    <div class="dl"><span class="meta">${esc(m.size || "")}</span><span class="acts"><a class="wa" href="${esc(waLink(m))}" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="مشاركة على واتساب">${WA}</a><a class="get" href="${esc(m.file)}" data-t="${esc(m.title)}" download>تنزيل</a></span></div>
+   </article>`;
+  }).join("") : M.length
+   ? '<div class="empty">لا توجد مواد مطابقة. جرّب كلمة أخرى أو أزل بعض الفلاتر.</div>'
+   : `<div class="empty">${EMPTY_ART}<b style="font:800 22px Cairo,sans-serif;color:var(--ink)">المكتبة قيد التجهيز</b><br>تُضاف الدروس والأنشطة وأوراق العمل قريبًا.</div>`;
+ };
+
+ $("types").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; st.type = b.dataset.t; drawTypes(); draw(); });
+ $("grade").addEventListener("change", e => { st.grade = e.target.value; draw(); });
+ $("subject").addEventListener("change", e => { st.subject = e.target.value; draw(); });
+ $("q").addEventListener("input", e => { st.q = e.target.value; draw(); });
+ $("sform").addEventListener("submit", e => { e.preventDefault(); $("library").scrollIntoView(); });
+ $("sgrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  st.subject = b.dataset.s; $("subject").value = st.subject; draw(); $("library").scrollIntoView();
+ });
+
+ drawTypes(); draw();
+}
+</script>
+</body>
+</html>
