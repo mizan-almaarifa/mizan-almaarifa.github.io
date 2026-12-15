@@ -60,6 +60,7 @@ nav ul a:hover{background:var(--navy2);color:#fff}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.chip small{font-size:13px;opacity:.65;margin-inline-start:2px}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 :root[data-theme=dark] .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13213a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13213a}}
@@ -72,6 +73,7 @@ select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);bo
 /* البطاقات */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card.hit{border-color:var(--cor);box-shadow:0 0 0 4px #ff6b4a55}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(19,41,75,.35);border-color:var(--line)}
 /* الصفوف */
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
@@ -307,7 +309,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  const $ = id => document.getElementById(id);
  const WA = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
  const dlName = m => m.title.replace(/[\\/:*?"<>|]+/g, " - ").replace(/\s+/g, " ").trim() + "." + m.file.split(".").pop();
- const waLink = m => "https://wa.me/?text=" + encodeURIComponent(`${m.title} (${m.subject} - ${m.grade})\nمن موقع ميزان المعرفة:\n${new URL(m.file, location.href).href}`);
+ const FMT = {pdf:"ملف PDF",doc:"ملف Word",docx:"ملف Word",ppt:"عرض تقديمي",pptx:"عرض تقديمي",xls:"جدول Excel",xlsx:"جدول Excel",jpg:"صورة",jpeg:"صورة",png:"صورة",mp4:"فيديو",mp3:"ملف صوتي",zip:"ملف مضغوط"};
+ const arSize = z => String(z || "").replace(/\s*KB/i, " كيلوبايت").replace(/\s*MB/i, " ميغابايت").replace(/\s*GB/i, " غيغابايت");
+ const mid = m => "m" + M.indexOf(m);
+ const waLink = m => "https://wa.me/?text=" + encodeURIComponent(`${m.title}\n${m.subject} - ${m.grade}\nنزّله مجانًا من موقع ميزان المعرفة:\n${location.origin}${location.pathname}#${mid(m)}`);
  const EMPTY_ART = '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="92" rx="56" ry="6" fill="currentColor" opacity=".12"/><rect x="22" y="30" width="44" height="58" rx="4" fill="#9fc3ff"/><rect x="22" y="30" width="44" height="8" fill="#6d98d6"/><rect x="74" y="20" width="44" height="68" rx="4" fill="#ffc94a"/><rect x="74" y="20" width="44" height="8" fill="#e8a92a"/><rect x="82" y="40" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="82" y="50" width="20" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="30" y="50" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><circle cx="112" cy="16" r="9" fill="#ff6b4a"/><path d="M112 11v6M112 20v1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
  // عدّاد الزيارات (GoatCounter): يعمل فقط إذا وُضع الاسم في data.js
@@ -328,8 +333,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  const subjects = uniq([...(window.SUBJECTS || []), ...M.map(m => m.subject)]);
  const st = { type: "الكل", grade: "", subject: "", q: "" };
 
- $("grade").innerHTML = '<option value="">كل الصفوف</option>' + grades.map(g => `<option>${esc(g)}</option>`).join("");
- $("subject").innerHTML = '<option value="">كل المواد</option>' + subjects.map(s => `<option>${esc(s)}</option>`).join("");
+ $("grade").innerHTML = '<option value="">كل الصفوف</option>' + grades.map(g => `<option value="${esc(g)}">${esc(g)} (${M.filter(m => m.grade === g).length})</option>`).join("");
+ $("subject").innerHTML = '<option value="">كل المواد</option>' + subjects.map(s => `<option value="${esc(s)}">${esc(s)} (${M.filter(m => m.subject === s).length})</option>`).join("");
  const ICON = {"رياضيات":"∑","فيزياء":"ف","كيمياء":"ك","علوم الحياة":"ح","لغة عربية":"ع","لغة فرنسية":"Fr","لغة إنكليزية":"En","فلسفة وحضارات":"فل","اقتصاد":"اق","اجتماع":"اج","تاريخ":"تا","جغرافيا":"جغ","تربية وطنية":"تر","معلوماتية":"</>"};
  const SC = ["#9fc3ff","#ffc94a","#8fe0c0","#ffb3a3","#d9c6ff","#a8e6f0","#ff9ecb"];
  $("sgrid").innerHTML = subjects.map((s, i) =>
@@ -354,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  $("yr").textContent = new Date().getFullYear();
 
  const drawTypes = () => $("types").innerHTML = TYPES.map(t =>
-  `<button class="chip" data-t="${t}" aria-pressed="${st.type === t}">${t}</button>`).join("");
+  `<button class="chip" data-t="${t}" aria-pressed="${st.type === t}">${t} <small>${t === "الكل" ? M.length : M.filter(m => m.type === t).length}</small></button>`).join("");
 
  const fmtDate = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("ar-LB", { day: "numeric", month: "long", year: "numeric" }); };
 
@@ -368,12 +373,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   ).sort((a, b) => b.date.localeCompare(a.date));
   $("count").textContent = M.length ? `${list.length} من ${M.length} ملف` : "";
   $("grid").innerHTML = list.length ? list.map(m => {
-   const ext = m.file.split(".").pop().toUpperCase();
-   return `<article class="card">
-    <div class="top"><span class="tag" style="background:${COL[m.type] || "#ddd"}">${esc(m.type)}</span><span class="ext">${esc(ext)}</span></div>
+   const ext = m.file.split(".").pop().toLowerCase();
+   return `<article class="card" id="${mid(m)}">
+    <div class="top"><span class="tag" style="background:${COL[m.type] || "#ddd"}">${esc(m.type)}</span><span class="ext">${esc(FMT[ext] || ext.toUpperCase())}</span></div>
     <h3>${esc(m.title)}</h3>
     <div class="meta">${esc(m.subject)} · ${esc(m.grade)}<br>${esc(fmtDate(m.date))}</div>
-    <div class="dl"><span class="meta">${esc(m.size || "")}</span><span class="acts"><a class="wa" href="${esc(waLink(m))}" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="مشاركة على واتساب">${WA}</a><a class="get" href="${esc(encodeURI(m.file))}" data-t="${esc(m.title)}" download="${esc(dlName(m))}">تنزيل</a></span></div>
+    <div class="dl"><span class="meta">${esc(arSize(m.size))}</span><span class="acts"><a class="wa" href="${esc(waLink(m))}" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="مشاركة على واتساب">${WA}</a><a class="get" href="${esc(encodeURI(m.file))}" data-t="${esc(m.title)}" download="${esc(dlName(m))}">تنزيل</a></span></div>
    </article>`;
   }).join("") : M.length
    ? '<div class="empty">لا توجد مواد مطابقة. جرّب كلمة أخرى أو أزل بعض الفلاتر.</div>'
@@ -391,6 +396,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  });
 
  drawTypes(); draw();
+ const go = () => { const c = location.hash && document.getElementById(location.hash.slice(1)); if (c && c.classList.contains("card")) { c.scrollIntoView({block:"center"}); c.classList.add("hit"); setTimeout(() => c.classList.remove("hit"), 2500); } };
+ go(); addEventListener("hashchange", go);
 }
 </script>
 </body>
