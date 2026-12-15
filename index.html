@@ -300,6 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 
 <script src="data.js"></script>
+<script src="materials.js"></script>
 <script>
 {
  const M = window.MATERIALS || [];
@@ -313,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  const dlName = m => m.title.replace(/[\\/:*?"<>|]+/g, " - ").replace(/\s+/g, " ").trim() + "." + m.file.split(".").pop();
  const FMT = {pdf:"ملف PDF",doc:"ملف Word",docx:"ملف Word",ppt:"عرض تقديمي",pptx:"عرض تقديمي",xls:"جدول Excel",xlsx:"جدول Excel",jpg:"صورة",jpeg:"صورة",png:"صورة",mp4:"فيديو",mp3:"ملف صوتي",zip:"ملف مضغوط"};
  const arSize = z => String(z || "").replace(/\s*KB/i, " كيلوبايت").replace(/\s*MB/i, " ميغابايت").replace(/\s*GB/i, " غيغابايت");
- const mid = m => "m" + M.indexOf(m);
+ const mid = m => { let h = 0; for (const c of m.file) h = (h * 31 + c.codePointAt(0)) >>> 0; return "m" + h.toString(36); };
  const OFFICE = ["doc","docx","ppt","pptx","xls","xlsx"];
  const viewLink = m => { const abs = new URL(m.file, location.href).href, ext = m.file.split(".").pop().toLowerCase();
   return OFFICE.includes(ext) ? "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(abs) : abs; };
