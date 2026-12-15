@@ -97,7 +97,9 @@ select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);bo
 .dl .get{background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 :root[data-theme=dark] .dl .get{background:var(--sun);color:#13213a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dl .get{background:var(--sun);color:#13213a}}
-.acts{display:flex;gap:8px;align-items:center}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.see{border:1.5px solid var(--line);color:var(--ink);text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.see:hover{border-color:var(--cor);color:var(--cor)}
 .wa{background:#25d366;color:#fff;border-radius:10px;width:44px;height:44px;display:inline-grid;place-items:center}
 .wa:hover{filter:brightness(1.08)}
 .empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
@@ -312,6 +314,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  const FMT = {pdf:"ملف PDF",doc:"ملف Word",docx:"ملف Word",ppt:"عرض تقديمي",pptx:"عرض تقديمي",xls:"جدول Excel",xlsx:"جدول Excel",jpg:"صورة",jpeg:"صورة",png:"صورة",mp4:"فيديو",mp3:"ملف صوتي",zip:"ملف مضغوط"};
  const arSize = z => String(z || "").replace(/\s*KB/i, " كيلوبايت").replace(/\s*MB/i, " ميغابايت").replace(/\s*GB/i, " غيغابايت");
  const mid = m => "m" + M.indexOf(m);
+ const OFFICE = ["doc","docx","ppt","pptx","xls","xlsx"];
+ const viewLink = m => { const abs = new URL(m.file, location.href).href, ext = m.file.split(".").pop().toLowerCase();
+  return OFFICE.includes(ext) ? "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(abs) : abs; };
  const waLink = m => "https://wa.me/?text=" + encodeURIComponent(`${m.title}\n${m.subject} - ${m.grade}\nنزّله مجانًا من موقع ميزان المعرفة:\n${location.origin}${location.pathname}#${mid(m)}`);
  const EMPTY_ART = '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="92" rx="56" ry="6" fill="currentColor" opacity=".12"/><rect x="22" y="30" width="44" height="58" rx="4" fill="#9fc3ff"/><rect x="22" y="30" width="44" height="8" fill="#6d98d6"/><rect x="74" y="20" width="44" height="68" rx="4" fill="#ffc94a"/><rect x="74" y="20" width="44" height="8" fill="#e8a92a"/><rect x="82" y="40" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="82" y="50" width="20" height="4" rx="2" fill="#13294b" opacity=".4"/><rect x="30" y="50" width="28" height="4" rx="2" fill="#13294b" opacity=".4"/><circle cx="112" cy="16" r="9" fill="#ff6b4a"/><path d="M112 11v6M112 20v1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
@@ -377,8 +382,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    return `<article class="card" id="${mid(m)}">
     <div class="top"><span class="tag" style="background:${COL[m.type] || "#ddd"}">${esc(m.type)}</span><span class="ext">${esc(FMT[ext] || ext.toUpperCase())}</span></div>
     <h3>${esc(m.title)}</h3>
-    <div class="meta">${esc(m.subject)} · ${esc(m.grade)}<br>${esc(fmtDate(m.date))}</div>
-    <div class="dl"><span class="meta">${esc(arSize(m.size))}</span><span class="acts"><a class="wa" href="${esc(waLink(m))}" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="مشاركة على واتساب">${WA}</a><a class="get" href="${esc(encodeURI(m.file))}" data-t="${esc(m.title)}" download="${esc(dlName(m))}">تنزيل</a></span></div>
+    <div class="meta">${esc(m.subject)} · ${esc(m.grade)}<br>${esc(fmtDate(m.date))}${m.size ? " · " + esc(arSize(m.size)) : ""}</div>
+    <div class="dl"><span class="acts"><a class="wa" href="${esc(waLink(m))}" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="مشاركة على واتساب">${WA}</a><a class="see" href="${esc(viewLink(m))}" target="_blank" rel="noopener">عرض</a><a class="get" href="${esc(encodeURI(m.file))}" data-t="${esc(m.title)}" download="${esc(dlName(m))}">تنزيل</a></span></div>
    </article>`;
   }).join("") : M.length
    ? '<div class="empty">لا توجد مواد مطابقة. جرّب كلمة أخرى أو أزل بعض الفلاتر.</div>'
